@@ -31,7 +31,7 @@ Minha atuacao foi de **Lider Tecnico e Engenheiro de Software**: defini a arquit
 
 ## A Solucao
 
-Sistema integrado que da baixa automatica no estoque a cada retirada do cofre, preve o consumo de cada medicamento com modelos estatisticos de media movel e suavizacao exponencial, calcula ponto de pedido e quantidade sugerida com nivel de servico de 95%, controla lotes por FEFO (First Expired, First Out), detecta anomalias de demanda via z-score e comunica o fornecedor e o gestor da farmacia quando e quanto comprar — tudo em um painel web com assistente de IA deterministico sobre os dados ja processados pelo pipeline.
+Sistema integrado que da baixa automatica no estoque a cada retirada do cofre, preve o consumo de cada medicamento com modelos estatisticos de media movel e suavizacao exponencial, calcula ponto de pedido e quantidade sugerida com nivel de servico de 95%, controla lotes por FEFO (First Expired, First Out), detecta anomalias de demanda via z-score e comunica o fornecedor e o gestor da farmacia quando e quanto comprar tudo em um painel web com assistente de IA deterministico sobre os dados ja processados pelo pipeline.
 
 A escolha por modelos simples e explicaveis foi uma resposta direta ao ponto de atencao da banca: a solucao funciona sem GPU, sem re-treinamento continuo e sem infraestrutura cara, tornando a integracao ao cofre existente financeiramente viavel.
 
