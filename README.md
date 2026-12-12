@@ -5,35 +5,35 @@
 ---
 
 > **3º Lugar na Trilha Einsan Tech — Hackathon Connect 7.0**
-> 14º lugar geral entre 76 participantes | Nota media: 8,5/10
+> 14º lugar geral entre 76 participantes | Nota média: 8,5/10
 
 Certificado oficial: [docs/certificado-hackathon-connect-7.0.pdf](docs/certificado-hackathon-connect-7.0.pdf)
 
-![Podio da Trilha Einsan Tech — 3 lugar](docs/podio-trilha-einsan-tech.png)
+![Pódio da Trilha Einsan Tech — 3º lugar](docs/podio-trilha-einsan-tech.png)
 
 ---
 
-> **Aviso de dados de teste:** Todos os dados do prototipo sao simulados, no formato que um cofre real enviaria; nada aqui sao dados reais de farmacia.
+> **Aviso de dados de teste:** Todos os dados do protótipo são simulados, no formato que um cofre real enviaria; nada aqui são dados reais de farmácia.
 
 ## O Desafio
 
 **Hackathon Connect 7.0 — Trilha Einsan Tech**
 
-A Einsan Tech propoe hardware de seguranca para farmacias: cofres refrigerados com retardo de abertura, desenvolvidos para reduzir o impacto de assaltos a produtos de alto valor como canetas emagrecedoras e medicamentos refrigerados de uso controlado.
+A Einsan Tech propõe hardware de segurança para farmácias: cofres refrigerados com retardo de abertura, desenvolvidos para reduzir o impacto de assaltos a produtos de alto valor como canetas emagrecedoras e medicamentos refrigerados de uso controlado.
 
 O desafio apresentado pela banca foi:
 
-- **Pergunta oficial:** Como transformar dados de estoque e consumo em inteligencia para prever a demanda e orientar a reposicao e a compra de medicamentos de alto custo refrigerados?
-- **Contexto:** O cofre ja existe e ja registra cada abertura. O problema e que esses dados de movimentacao ficam sem uso; nao ha previsao de demanda, nao ha controle de validade por lote e nao ha aviso de quando e quanto comprar.
-- **Restricao central da banca:** A solucao precisa ser economicamente viavel para nao encarecer um produto que ja tem alto valor agregado.
+- **Pergunta oficial:** Como transformar dados de estoque e consumo em inteligência para prever a demanda e orientar a reposição e a compra de medicamentos de alto custo refrigerados?
+- **Contexto:** O cofre já existe e já registra cada abertura. O problema é que esses dados de movimentação ficam sem uso; não há previsão de demanda, não há controle de validade por lote e não há aviso de quando e quanto comprar.
+- **Restrição central da banca:** A solução precisa ser economicamente viável para não encarecer um produto que já tem alto valor agregado.
 
-Minha atuacao foi de **Lider Tecnico e Engenheiro de Software**: defini a arquitetura em 6 camadas, escrevi e testei todo o codigo de producao, integrei os modelos estatisticos de previsao e o assistente de IA, e coordenei a divisao de trabalho da equipe.
+Minha atuação foi de **Líder Técnico e Engenheiro de Software**: defini a arquitetura em 6 camadas, escrevi e testei todo o código de produção, integrei os modelos estatísticos de previsão e o assistente de IA, e coordenei a divisão de trabalho da equipe.
 
-## A Solucao
+## A Solução
 
-Sistema integrado que da baixa automatica no estoque a cada retirada do cofre, preve o consumo de cada medicamento com modelos estatisticos de media movel e suavizacao exponencial, calcula ponto de pedido e quantidade sugerida com nivel de servico de 95%, controla lotes por FEFO (First Expired, First Out), detecta anomalias de demanda via z-score e comunica o fornecedor e o gestor da farmacia quando e quanto comprar tudo em um painel web com assistente de IA deterministico sobre os dados ja processados pelo pipeline.
+Sistema integrado que dá baixa automática no estoque a cada retirada do cofre, prevê o consumo de cada medicamento com modelos estatísticos de média móvel e suavização exponencial, calcula ponto de pedido e quantidade sugerida com nível de serviço de 95%, controla lotes por FEFO (First Expired, First Out), detecta anomalias de demanda via z-score e comunica o fornecedor e o gestor da farmácia quando e quanto comprar — tudo em um painel web com assistente de IA determinístico sobre os dados já processados pelo pipeline.
 
-A escolha por modelos simples e explicaveis foi uma resposta direta ao ponto de atencao da banca: a solucao funciona sem GPU, sem re-treinamento continuo e sem infraestrutura cara, tornando a integracao ao cofre existente financeiramente viavel.
+A escolha por modelos simples e explicáveis foi uma resposta direta ao ponto de atenção da banca: a solução funciona sem GPU, sem re-treinamento contínuo e sem infraestrutura cara, tornando a integração ao cofre existente financeiramente viável.
 
 ## Demonstração Online
 
@@ -162,8 +162,16 @@ streamlit run app/painel.py
 ### Assistente de IA
 
 O assistente no painel funciona opcionalmente. Para utilizá-lo com chaves de provedores de IA:
-- No ambiente local: copie [.streamlit/secrets.toml.example](.streamlit/secrets.toml.example) para `.streamlit/secrets.toml` e informe a chave do provedor escolhido (por exemplo, `GROQ_API_KEY`, `GEMINI_API_KEY`, `OPENAI_API_KEY` ou `ANTHROPIC_API_KEY`). Nunca versione esse arquivo.
-- No Streamlit Community Cloud: adicione as mesmas variáveis em **Settings > Secrets** da sua aplicação publicada.
+- No ambiente local: copie [.streamlit/secrets.toml.example](.streamlit/secrets.toml.example) para `.streamlit/secrets.toml` e preencha apenas os provedores desejados. Nunca versione esse arquivo.
+- No Streamlit Community Cloud: adicione as mesmas variáveis em **Settings > Secrets** da aplicação publicada.
+
+| Variável | Obrigatória | Descrição |
+|---|---|---|
+| `LLM_PROVIDER` | Não | Provedor principal (`groq`, `gemini`, `openai`, `anthropic`, `openrouter` ou endpoint compatível) |
+| `LLM_FALLBACKS` | Não | Ordem de fallback automático entre provedores (ex.: `gemini,openai,anthropic`) |
+| `GROQ_API_KEY`, `GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY` | Conforme provedor | Chave de API do provedor escolhido (e variáveis opcionais `*_MODEL`) |
+| `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | Apenas local/genérico | Configuração de endpoint compatível com OpenAI (ex.: Ollama, vLLM) |
+
 - Para validar a conexão e a latência dos provedores configurados:
 ```bash
 python scripts/testar_provedores.py
@@ -171,16 +179,17 @@ python scripts/testar_provedores.py
 
 ## Estrutura do Projeto
 
-```
+```text
 cofre-estoque-inteligente/
 ├── app/                  Painel web interativo em Streamlit
 ├── data/                 Arquivos brutos simulados e tabelas processadas pelo pipeline
-├── docs/                 Documentação da arquitetura e apresentação em PDF e slides
+├── docs/                 Documentação da arquitetura, certificado e apresentação (PDF e slides)
 ├── scripts/              Scripts de geração de dados, execução do pipeline e testes operacionais
 ├── src/                  Módulos de coleta, tratamento, previsão, reposição, alertas e assistente
-├── tests/                Suíte completa de testes automatizados com pytest
+├── tests/                Suíte de testes automatizados com pytest (incluindo validação de não-vazamento de chaves)
 ├── .streamlit/           Configuração de temas e exemplo de segredos para execução local e em nuvem
 ├── agent.md              Instruções de sistema e regras de negócio do assistente conversacional
+├── LICENSE               Licença MIT
 ├── requirements.txt      Relação de dependências do ambiente Python
 └── README.md             Documentação central do projeto
 ```
@@ -208,13 +217,21 @@ Bibliotecas e dependências verificadas em [requirements.txt](requirements.txt):
   - Envio de alertas reais via integrações oficiais de WhatsApp Business API ou serviços corporativos de e-mail.
 - **Uso econômico de IA:** O modelo de linguagem atua apenas na interpretação de dados já consolidados pelo pipeline. O limite de até 15 perguntas por sessão e o truncamento de mensagens contêm o consumo de tokens e evitam custos imprevistos.
 
+## Limitações Conhecidas
+
+- Todos os eventos de retirada, saldos de lotes e alertas exibidos no protótipo são simulados; não há conexão com hardware físico de cofre nesta versão.
+- A persistência usa CSV e SQLite local em vez de banco gerenciado multiusuário.
+- Os comunicados ao fornecedor e ao gestor são gerados em formato estruturado para demonstração, sem disparo real por WhatsApp ou e-mail.
+
 ## Equipe
 
 | Integrante | Papel |
 |---|---|
-| Rafael Boaro — Lider Tecnico e Engenheiro de Software | Arquitetura da solucao em 6 camadas; desenvolvimento, integracao e testes de todo o codigo de producao; coordenacao e divisao de tarefas do time |
-| Felipe Oliveira | Revisao e aprimoramento do codigo |
-| Renan Azarias | Apresentacao do projeto, explicacao e gravacao dos videos |
-| Felipe Garcia | Apresentacao do projeto, explicacao e gravacao dos videos |
+| [Rafael Boaro](https://github.com/Rafael-Boaro) — Líder Técnico e Engenheiro de Software | Arquitetura da solução em 6 camadas; desenvolvimento, integração e testes de todos os módulos (coleta, tratamento, previsão, reposição, alertas e assistente de IA); coordenação e divisão de tarefas do time |
+| Felipe Oliveira | Revisão e aprimoramento do código |
+| Renan Azarias | Apresentação do projeto, explicação e gravação dos vídeos |
+| Felipe Garcia | Apresentação do projeto, explicação e gravação dos vídeos |
 
-[Rafael Boaro](https://github.com/Rafael-Boaro) atuou como Lider Tecnico e Engenheiro de Software: definiu a arquitetura em 6 camadas, implementou e testou todos os modulos de coleta, tratamento, previsao, reposicao, alertas e o assistente de IA deterministico, e coordenou a divisao de trabalho da equipe. Felipe Oliveira revisou e aprimorou o codigo. Renan Azarias e Felipe Garcia conduziram a apresentacao, a explicacao e a gravacao dos videos.
+## Licença
+
+Distribuído sob a licença MIT. Consulte [`LICENSE`](LICENSE) para mais informações.
